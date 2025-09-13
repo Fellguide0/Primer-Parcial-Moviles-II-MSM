@@ -64,7 +64,11 @@
             <HorizontalStackLayout VerticalOptions="Center"
                                    HorizontalOptions="Center"
                                    Spacing="10">
-                <Button Text="Agregar Cita" />
+                <Button Text="Agregar Cita" 
+                Command="{Binding NavigateToAddPageCommand}" 
+                 BackgroundColor="#4CAF50" 
+                TextColor="White"/>
+
                 <Button Text="Eliminar Cita Seleccionada" Command="{Binding DeleteAppointmentCommand}" BackgroundColor="#E53935" TextColor="White"/>
 
             </HorizontalStackLayout>

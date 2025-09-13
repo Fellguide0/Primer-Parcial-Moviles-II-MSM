@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AppointmentSimulator.ViewModels"
+             x:Class="AppointmentSimulator.Pages.AddNewAppointmentPage"
+             Title="Agregar Cita">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="PrimaryColor">#0D47A1</Color>
+            <Color x:Key="AccentColor">#FFB300</Color>
+            <Style TargetType="Entry">
+                <Setter Property="HeightRequest" Value="44"/>
+                <Setter Property="Margin" Value="0,4"/>
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="Padding" Value="10"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <viewmodels:AppointmentViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="Nueva cita" FontAttributes="Bold" FontSize="20" TextColor="{StaticResource PrimaryColor}" />
+
+            <Label Text="Nombre del alumno"/>
+            <Entry Placeholder="Ej. Juan Pérez" Text="{Binding Name, Mode=TwoWay}" />
+
+            <Label Text="Asunto"/>
+            <Entry Placeholder="Tema de la cita" Text="{Binding Subject, Mode=TwoWay}" />
+
+            <Label Text="Fecha"/>
+            <DatePicker Date="{Binding AppointmentDate, Mode=TwoWay}" />
+
+            <Label Text="Hora de inicio"/>
+            <TimePicker Time="{Binding StartingTime, Mode=TwoWay}" />
+
+            <Label Text="Hora de término"/>
+            <TimePicker Time="{Binding EndingTime, Mode=TwoWay}" />
+
+            <Button Text="Guardar cita"
+                    Command="{Binding AddAppointmentCommand}"
+                    BackgroundColor="{StaticResource AccentColor}"
+                    TextColor="Black" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
