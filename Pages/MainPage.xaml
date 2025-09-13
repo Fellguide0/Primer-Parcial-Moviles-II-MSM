@@ -7,8 +7,10 @@
         <VerticalStackLayout Padding="20"
                              Spacing="15">
 
-            <CollectionView x:Name="AppointmentsCollectionView"
-                            SelectionMode="Single">
+            <CollectionView ItemsSource="{Binding Appointments}"
+                SelectionMode="Single"
+                SelectedItem="{Binding SelectedAppointment, Mode=TwoWay}">
+
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid Padding="5">
@@ -63,7 +65,8 @@
                                    HorizontalOptions="Center"
                                    Spacing="10">
                 <Button Text="Agregar Cita" />
-                <Button Text="Eliminar Cita Seleccionada" />
+                <Button Text="Eliminar Cita Seleccionada" Command="{Binding DeleteAppointmentCommand}" BackgroundColor="#E53935" TextColor="White"/>
+
             </HorizontalStackLayout>
 
         </VerticalStackLayout>
